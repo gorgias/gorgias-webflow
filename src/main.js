@@ -38,14 +38,14 @@ Webflow.push(function () {
     newScript(scriptBase + '/src/js/gorgias-chat-launcher'+minBase+'.js','body',1);
     newScript(scriptBase + '/src/js/animation/navbar'+minBase+'.js','body', 1);
 
-    // demo pages - load ChiliPiper only on /demo pages
-    if (path.includes('/demo')) {
+    // demo pages - load ChiliPiper only on /demo and /partner-demo pages
+    if (path.includes('/demo') || path.includes('/partner-demo')) {
       newScript( 'https://gorgias.chilipiper.com/concierge-js/cjs/concierge.js','body',1);
       newStyle(scriptBase + '/src/css/chilipiper'+minBase+'.css','body');
     }
 
     // demo subpages - load demo.js on pages containing /demo/ (but not /demo itself)
-    if (path.includes('/demo/') || path.includes('/demo-ads/')) {
+    if (path.includes('/demo/') || path.includes('/demo-ads/') || path.includes('/partner-demo')) {
       newScript(scriptBase + '/src/js/demo'+minBase+'.js','body',1);
     }
 
