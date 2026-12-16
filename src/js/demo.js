@@ -1,6 +1,7 @@
 (function() {
 
     const demoLeadFormId = 'ef92ccce-92bd-4010-847a-793f56b6b353';
+    const demoLeadHsEmbedFormId = '9c375db4-18ee-4dbf-a6f6-ed85542586bf';
     const demoLeadMultiStepFunnelFormId = 'c0b510e0-b9e8-49bf-a54c-872a45c50040';
     const demoFrLeadFormId = "af1d8fe3-2a0d-4dc8-afb4-eb08b6741f79";
     const demoCustomerFormId = 'b7cf896e-d7b3-4f50-a5c1-21459faa6322';
@@ -167,7 +168,7 @@
 
     // demo functions
     window.addEventListener("message", function(event) {
-        if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormReady' && (event.data.id === demoLeadFormId || event.data.id === demoLeadMultiStepFunnelFormId ||  event.data.id === demoFrLeadFormId || event.data.id === demoCustomerAutomateFormId || event.data.id === demoCustomerConvertFormId || event.data.id === demoCustomerAiSalesAgentFormId || event.data.id === demoCustomerVoiceFormId || event.data.id === demoLeadEnterpriseCXAuditFormId || event.data.id === demoLeadEnterpriseCXCommercialFormId || event.data.id === demoAdsFormId)) {
+        if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormReady' && (event.data.id === demoLeadFormId || event.data.id === demoLeadHsEmbedFormId || event.data.id === demoLeadMultiStepFunnelFormId ||  event.data.id === demoFrLeadFormId || event.data.id === demoCustomerAutomateFormId || event.data.id === demoCustomerConvertFormId || event.data.id === demoCustomerAiSalesAgentFormId || event.data.id === demoCustomerVoiceFormId || event.data.id === demoLeadEnterpriseCXAuditFormId || event.data.id === demoLeadEnterpriseCXCommercialFormId || event.data.id === demoAdsFormId)) {
             if($('div.hs_demo_current_helpdesk').length  && location.href.includes('reamaze') == true){
                 $('select[name=demo_current_helpdesk]').val('Reamaze').change();
                 $('div.hs_demo_current_helpdesk').addClass('hidden');
@@ -244,7 +245,7 @@
     window.addEventListener("message", function(event) {
         console.log('[DEMO.JS] Message event received:', event.data.type, event.data.eventName, event.data.id);
 
-        if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted' && ( event.data.id == demoLeadFormId || event.data.id == demoLeadMultiStepFunnelFormId || event.data.id == demoFrLeadFormId || event.data.id == demoCustomerFormId || event.data.id == demoCustomerAutomateFormId || event.data.id == demoCustomerConvertFormId || event.data.id === demoCustomerAiSalesAgentFormId || event.data.id == demoCustomerVoiceFormId || event.data.id == demoLeadEnterpriseCXAuditFormId || event.data.id === demoLeadEnterpriseCXCommercialFormId || event.data.id === demoLeadBfcmLp2025GiftFormId || event.data.id === demoLeadBfcmLp2025NoGiftFormId || event.data.id === demoCustomerRenewalFormId || event.data.id === demoAdsFormId)) {
+        if(event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted' && ( event.data.id == demoLeadFormId || event.data.id == demoLeadHsEmbedFormId || event.data.id == demoLeadMultiStepFunnelFormId || event.data.id == demoFrLeadFormId || event.data.id == demoCustomerFormId || event.data.id == demoCustomerAutomateFormId || event.data.id == demoCustomerConvertFormId || event.data.id === demoCustomerAiSalesAgentFormId || event.data.id == demoCustomerVoiceFormId || event.data.id == demoLeadEnterpriseCXAuditFormId || event.data.id === demoLeadEnterpriseCXCommercialFormId || event.data.id === demoLeadBfcmLp2025GiftFormId || event.data.id === demoLeadBfcmLp2025NoGiftFormId || event.data.id === demoCustomerRenewalFormId || event.data.id === demoAdsFormId)) {
             console.log('[DEMO.JS] Form submitted! ID:', event.data.id);
 
             var submittedValues=event.data.data.submissionValues;
@@ -267,7 +268,7 @@
 
 
             // customize CP routing based on the form submitted
-            if(eventId === demoLeadFormId || eventId === demoLeadMultiStepFunnelFormId || eventId === demoFrLeadFormId || eventId === demoAdsFormId || event.data.id === demoLeadBfcmLp2025GiftFormId || event.data.id === demoLeadBfcmLp2025NoGiftFormId ) {
+            if(eventId === demoLeadFormId || eventId === demoLeadHsEmbedFormId || eventId === demoLeadMultiStepFunnelFormId || eventId === demoFrLeadFormId || eventId === demoAdsFormId || event.data.id === demoLeadBfcmLp2025GiftFormId || event.data.id === demoLeadBfcmLp2025NoGiftFormId ) {
                 formName = 'demo'
                 cpRouterName = "aug-2026-ticket-based-routing";
 
