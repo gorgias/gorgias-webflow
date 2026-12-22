@@ -117,6 +117,32 @@ console.log("signup-3.js loaded");
         return searchParams;
     }
 
+    // The signup page's UTM tags, sent to Account Manager so it can save where the signup came from (for example
+    // the MCP onboarding link from Claude or ChatGPT), whatever ad blockers do to analytics events.
+    const UTM_KEYS = ["source", "medium", "campaign", "content", "term"];
+
+    function getUtmParams() {
+        const searchParams = new URLSearchParams(window.location.search);
+        const utm = {};
+        UTM_KEYS.forEach(function (key) {
+            const value = searchParams.get("utm_" + key);
+            if (value) { utm[key] = value; }
+        });
+        return Object.keys(utm).length ? utm : null;
+    }
+
+    // The Google sign-up link carries the UTM tags itself, so they don't depend on `/user/init` having answered first.
+    function addUtmToSsoLinks() {
+        const utm = getUtmParams();
+        if (!utm) { return; }
+        $('a[id="sso-button-google"]').each(function () {
+            const link = $(this);
+            const href = new URL(link.attr("href") || "", window.location.href);
+            Object.keys(utm).forEach(function (key) { href.searchParams.set("utm_" + key, utm[key]); });
+            link.attr("href", href.toString());
+        });
+    }
+
     function updateLinksForSession(token) {
         const sessionToken = token || window.localStorage.getItem(SESSION_TOKEN_KEY);
         if (!sessionToken) { return; }
@@ -537,7 +563,8 @@ console.log("signup-3.js loaded");
         }
 
         function signupUserFormHandler2() {
-            const initParams = { "anonymous_id": getOrSetAnonymousId() };
+            const utm = getUtmParams();
+            const initParams = Object.assign({ "anonymous_id": getOrSetAnonymousId() }, utm ? { "utm": utm } : {});
             post(
                 API_USER_INIT_ENDPOINT
                 , initParams
@@ -725,6 +752,7 @@ console.log("signup-3.js loaded");
             });
 
             processSearchParams();
+            addUtmToSsoLinks();
             initiateMessageContainer();
 
             waitForAnalytics(function () {
