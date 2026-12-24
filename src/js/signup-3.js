@@ -82,7 +82,20 @@ console.log("signup-3.js loaded");
         }
     }
 
+    // Every answer carries the whole signup session and replaces the stored one. With two requests in flight, the slower
+    // answer would bring back an older session, for example one without the UTM tags. So they go out one at a time.
+    const REQUEST_QUEUE_MAX_WAIT_MS = 10000;
+    let lastRequest = Promise.resolve();
+
     function post(endpoint, data, success, error2, complete) {
+        lastRequest = lastRequest.then(() => new Promise((resolve) => {
+            // A request that hangs doesn't block the signup.
+            setTimeout(resolve, REQUEST_QUEUE_MAX_WAIT_MS);
+            sendRequest(endpoint, data, success, error2, complete, resolve);
+        }));
+    }
+
+    function sendRequest(endpoint, data, success, error2, complete, onAnswer) {
         void $.ajax({
             method: "POST",
             url: endpoint,
@@ -99,8 +112,9 @@ console.log("signup-3.js loaded");
                 storeSessionToken(jqXHR);
             },
             // jQuery runs success before complete: store the new token first, or the next chained call sends the old session.
-            success: (data2, _status, jqXHR) => { storeSessionToken(jqXHR); success(data2); },
-            error: error2,
+            // onAnswer comes before the callbacks, so one that throws can't hold up the next request, which starts after them.
+            success: (data2, _status, jqXHR) => { storeSessionToken(jqXHR); onAnswer(); success(data2); },
+            error: (jqXHR) => { onAnswer(); error2?.(jqXHR); },
             crossDomain: true,
             crossOrigin: true,
             xhrFields: { withCredentials: true }
